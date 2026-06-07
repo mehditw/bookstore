@@ -1,0 +1,339 @@
+{
+	"info": {
+		"_postman_id": "bookstore-api-collection",
+		"name": "Bookstore API - QA Interview",
+		"description": "Bookstore Management API for QA Engineer technical interview. This API provides endpoints for managing books, reviews, and orders.\n\nBase URL: http://localhost:8080\n\nUse this collection to write automated test cases covering functional, boundary, negative, and security testing scenarios.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080"
+		},
+		{
+			"key": "book_id",
+			"value": "1"
+		},
+		{
+			"key": "order_id",
+			"value": "1"
+		}
+	],
+	"item": [
+		{
+			"name": "Health Check",
+			"item": [
+				{
+					"name": "GET /health",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/health",
+							"host": ["{{base_url}}"],
+							"path": ["health"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Books",
+			"item": [
+				{
+					"name": "POST /api/v1/books - Create Book",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"The Go Programming Language\",\n    \"author\": \"Alan A. A. Donovan\",\n    \"isbn\": \"978-0134190440\",\n    \"price\": 39.99,\n    \"stock_quantity\": 50,\n    \"category\": \"Programming\",\n    \"description\": \"The definitive guide to programming in Go\",\n    \"published_year\": 2015\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/books",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "books"]
+						}
+					}
+				},
+				{
+					"name": "POST /api/v1/books - Create Book (Minimal)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Minimal Book\",\n    \"author\": \"Author Name\",\n    \"isbn\": \"978-0000000001\",\n    \"price\": 9.99,\n    \"stock_quantity\": 10\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/books",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "books"]
+						}
+					}
+				},
+				{
+					"name": "GET /api/v1/books - List Books",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/books?page=1&limit=10",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "books"],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "GET /api/v1/books - List with Pagination",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/books?page=2&limit=5&sort_by=price&order=desc",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "books"],
+							"query": [
+								{
+									"key": "page",
+									"value": "2"
+								},
+								{
+									"key": "limit",
+									"value": "5"
+								},
+								{
+									"key": "sort_by",
+									"value": "price"
+								},
+								{
+									"key": "order",
+									"value": "desc"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "GET /api/v1/books - List by Category",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/books?category=Programming",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "books"],
+							"query": [
+								{
+									"key": "category",
+									"value": "Programming"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "GET /api/v1/books/:id - Get Book",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/books/{{book_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "books", "{{book_id}}"]
+						}
+					}
+				},
+				{
+					"name": "PUT /api/v1/books/:id - Update Book",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Updated Title\",\n    \"price\": 45.99,\n    \"stock_quantity\": 75\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/books/{{book_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "books", "{{book_id}}"]
+						}
+					}
+				},
+				{
+					"name": "DELETE /api/v1/books/:id - Delete Book",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/books/{{book_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "books", "{{book_id}}"]
+						}
+					}
+				},
+				{
+					"name": "GET /api/v1/books/search - Search Books",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/books/search?q=Go",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "books", "search"],
+							"query": [
+								{
+									"key": "q",
+									"value": "Go"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Reviews",
+			"item": [
+				{
+					"name": "POST /api/v1/books/:id/reviews - Add Review",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"user_id\": \"user123\",\n    \"username\": \"johndoe\",\n    \"rating\": 5,\n    \"comment\": \"Excellent book! Highly recommended.\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/books/{{book_id}}/reviews",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "books", "{{book_id}}", "reviews"]
+						}
+					}
+				},
+				{
+					"name": "POST /api/v1/books/:id/reviews - Add Another Review",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"user_id\": \"user456\",\n    \"username\": \"janesmith\",\n    \"rating\": 4,\n    \"comment\": \"Good read, learned a lot.\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/books/{{book_id}}/reviews",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "books", "{{book_id}}", "reviews"]
+						}
+					}
+				},
+				{
+					"name": "GET /api/v1/books/:id/reviews - Get Reviews",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/books/{{book_id}}/reviews",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "books", "{{book_id}}", "reviews"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Orders",
+			"item": [
+				{
+					"name": "POST /api/v1/orders - Create Order",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"user_id\": \"user123\",\n    \"items\": [\n        {\n            \"book_id\": 1,\n            \"quantity\": 2\n        },\n        {\n            \"book_id\": 2,\n            \"quantity\": 1\n        }\n    ]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/orders",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "orders"]
+						}
+					}
+				},
+				{
+					"name": "POST /api/v1/orders - Create Single Item Order",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"user_id\": \"user789\",\n    \"items\": [\n        {\n            \"book_id\": 1,\n            \"quantity\": 1\n        }\n    ]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/orders",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "orders"]
+						}
+					}
+				},
+				{
+					"name": "GET /api/v1/orders/:id - Get Order",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/orders/{{order_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "orders", "{{order_id}}"]
+						}
+					}
+				}
+			]
+		}
+	]
+}
