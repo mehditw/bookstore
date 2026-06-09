@@ -38,6 +38,24 @@
 			]
 		},
 		{
+			"name": "Reset",
+			"item": [
+				{
+					"name": "POST /api/v1/reset - Reset Database",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"description": "Drops all tables and recreates them. Use this between interviews to start fresh.",
+						"url": {
+							"raw": "{{base_url}}/api/v1/reset",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "reset"]
+						}
+					}
+				}
+			]
+		},
+		{
 			"name": "Books",
 			"item": [
 				{

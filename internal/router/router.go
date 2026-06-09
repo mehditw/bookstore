@@ -14,6 +14,9 @@ func Setup() *gin.Engine {
 		c.JSON(200, gin.H{"status": "ok"})
 	})
 
+	// Reset database (cleanup between interviews)
+	r.POST("/api/v1/reset", handlers.ResetDatabase)
+
 	api := r.Group("/api/v1")
 	{
 		// Books

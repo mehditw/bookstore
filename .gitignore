@@ -1,0 +1,12 @@
+main
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+.idea/
+.vscode/
+*.exe
+*.test
+*.out
+.DS_Store
+Thumbs.db

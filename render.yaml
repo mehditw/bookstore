@@ -1,8 +1,3 @@
-databases:
-  - name: bookstore-db
-    plan: free
-    databaseName: bookstore
-
 services:
   - type: web
     name: bookstore-api
@@ -12,10 +7,6 @@ services:
     startCommand: ./main
     healthCheckPath: /health
     envVars:
-      - key: DATABASE_URL
-        fromDatabase:
-          name: bookstore-db
-          property: connectionString
       - key: PORT
         value: 10000
       - key: GO_ENV

@@ -87,7 +87,7 @@ story.append(Paragraph("1. Overview", heading_style))
 story.append(Paragraph(
     "This document describes the Bookstore Management API, a RESTful web service for managing an online bookstore. "
     "The service provides endpoints for managing books, customer reviews, and customer orders. "
-    "It uses PostgreSQL for data persistence and is deployed as a Docker container.",
+    "It uses SQLite for data persistence and is deployed as a Docker container.",
     body_style
 ))
 story.append(Spacer(1, 10))
@@ -113,7 +113,7 @@ story.append(Spacer(1, 6))
 arch_data = [
     ['Component', 'Technology', 'Description'],
     ['API Server', 'Go (Gin Framework)', 'RESTful API service handling HTTP requests'],
-    ['Database', 'PostgreSQL 15', 'Persistent data storage for books, reviews, and orders'],
+    ['Database', 'SQLite', 'Persistent data storage for books, reviews, and orders'],
 ]
 arch_table = Table(arch_data, colWidths=[3*cm, 4.5*cm, 8*cm])
 arch_table.setStyle(TableStyle([
@@ -250,7 +250,17 @@ story.append(Paragraph("<b>Response (200):</b>", body_style))
 story.append(Paragraph('{"status": "ok"}', code_style))
 
 story.append(Spacer(1, 10))
-story.append(Paragraph("4.2 Books API", subheading_style))
+story.append(Paragraph("4.2 Reset Database", subheading_style))
+story.append(Paragraph("<b>POST /api/v1/reset</b>", code_style))
+story.append(Paragraph(
+    "Drops all tables and recreates them empty. Use this endpoint between interviews "
+    "to give each candidate a fresh database. <b>All data will be permanently deleted.</b>",
+    body_style
+))
+story.append(Paragraph('<b>Response (200):</b> {"message": "Database reset successfully. All data has been cleared."}', body_style))
+
+story.append(Spacer(1, 10))
+story.append(Paragraph("4.3 Books API", subheading_style))
 
 story.append(Paragraph("<b>POST /api/v1/books</b> - Create a new book", code_style))
 story.append(Paragraph("Creates a new book in the catalog.", body_style))
@@ -438,11 +448,12 @@ story.append(Spacer(1, 6))
 story.append(Paragraph("2. The API will be available at http://localhost:8080", body_style))
 story.append(Paragraph("3. Import the provided Postman collection to start testing", body_style))
 story.append(Paragraph("4. The database is automatically migrated on startup", body_style))
+story.append(Paragraph("5. Use POST /api/v1/reset to clear all data between interviews", body_style))
 story.append(Spacer(1, 10))
 
 story.append(Paragraph(
-    "<b>Default Database Credentials (for direct access if needed):</b><br/>"
-    "Host: localhost | Port: 5432 | User: postgres | Password: postgres | Database: bookstore",
+    "<b>Note:</b> The service uses SQLite — no external database server required. "
+    "All data is stored in a local file.",
     note_style
 ))
 
