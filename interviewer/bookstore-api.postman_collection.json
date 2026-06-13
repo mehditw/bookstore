@@ -1,0 +1,98 @@
+{
+	"info": {
+		"_postman_id": "bookstore-api-interviewer",
+		"name": "Bookstore API - Interviewer Tools",
+		"description": "Interviewer-only collection. Contains the reset endpoint for cleaning up between interviews.\n\nBase URL: https://bookstore-api-6n11.onrender.com",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "https://bookstore-api-6n11.onrender.com"
+		}
+	],
+	"item": [
+		{
+			"name": "Health Check",
+			"item": [
+				{
+					"name": "GET /health",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/health",
+							"host": ["{{base_url}}"],
+							"path": ["health"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Reset Database (Run Before Each Interview)",
+			"item": [
+				{
+					"name": "POST /api/v1/reset - Reset Database",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"description": "Drops all tables and recreates them empty. Run this before each interview to give the candidate a clean database.",
+						"url": {
+							"raw": "{{base_url}}/api/v1/reset",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "reset"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Seed Data (Optional)",
+			"item": [
+				{
+					"name": "Create Sample Book 1",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Clean Code\",\n    \"author\": \"Robert C. Martin\",\n    \"isbn\": \"978-0132350884\",\n    \"price\": 34.99,\n    \"stock_quantity\": 100,\n    \"category\": \"Programming\",\n    \"description\": \"A handbook of agile software craftsmanship\",\n    \"published_year\": 2008\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/books",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "books"]
+						}
+					}
+				},
+				{
+					"name": "Create Sample Book 2",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Design Patterns\",\n    \"author\": \"Gang of Four\",\n    \"isbn\": \"978-0201633610\",\n    \"price\": 47.99,\n    \"stock_quantity\": 25,\n    \"category\": \"Programming\",\n    \"description\": \"Elements of Reusable Object-Oriented Software\",\n    \"published_year\": 1994\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/books",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "books"]
+						}
+					}
+				}
+			]
+		}
+	]
+}

@@ -1,14 +1,14 @@
 {
 	"info": {
-		"_postman_id": "bookstore-api-collection",
+		"_postman_id": "bookstore-api-interviewee",
 		"name": "Bookstore API - QA Interview",
-		"description": "Bookstore Management API for QA Engineer technical interview. This API provides endpoints for managing books, reviews, and orders.\n\nBase URL: http://localhost:8080\n\nUse this collection to write automated test cases covering functional, boundary, negative, and security testing scenarios.",
+		"description": "Bookstore Management API for QA Engineer technical interview.\n\nBase URL: https://bookstore-api-6n11.onrender.com\n\nUse this collection to write automated test cases covering functional, boundary, negative, and security testing scenarios.",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
 	"variable": [
 		{
 			"key": "base_url",
-			"value": "http://localhost:8080"
+			"value": "https://bookstore-api-6n11.onrender.com"
 		},
 		{
 			"key": "book_id",
@@ -32,24 +32,6 @@
 							"raw": "{{base_url}}/health",
 							"host": ["{{base_url}}"],
 							"path": ["health"]
-						}
-					}
-				}
-			]
-		},
-		{
-			"name": "Reset",
-			"item": [
-				{
-					"name": "POST /api/v1/reset - Reset Database",
-					"request": {
-						"method": "POST",
-						"header": [],
-						"description": "Drops all tables and recreates them. Use this between interviews to start fresh.",
-						"url": {
-							"raw": "{{base_url}}/api/v1/reset",
-							"host": ["{{base_url}}"],
-							"path": ["api", "v1", "reset"]
 						}
 					}
 				}
